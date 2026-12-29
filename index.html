@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffcf5">
+<meta name="robots" content="noindex,nofollow">
+<title>בוקר של מנטליזציה · מנטי | צפייה והורדה</title>
+<meta name="description" content="טיוטת ההזמנה של פרויקט מנטי. לצפייה בסרטון המלא או בטיזר קצר ולהורדה לסטורי, לפיד ולוואטסאפ.">
+<meta property="og:title" content="בוקר של מנטליזציה | פרויקט מנטי">
+<meta property="og:description" content="סרטוני ההזמנה לצפייה ולהורדה · טיוטה לעיון">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://elad-refoua.github.io/menti-morning-2027/assets/v6-feed.jpg">
+<link rel="icon" href="./assets/emblem.png">
+<link rel="preload" href="./assets/Heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script src="./catalog.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="M10 14 14 10m-3-3 2.7-2.8a4.4 4.4 0 0 1 6.1 6.2L17 13m-4 4-2.7 2.8a4.4 4.4 0 1 1-6.1-6.2L7 11"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4v16"/></symbol>
+</defs></svg>
+<main>
+<header>
+<div class="mast"><span class="brand"><img src="./assets/emblem.png" alt=""><img src="./assets/wordmark.png" alt="MENTI"></span>
+<span class="draft">טיוטה לעיון</span></div>
+<h1>בוקר של מנטליזציה</h1>
+<div class="when"><span>יום שישי</span><bdi>22.1.2027</bdi><bdi>9:00</bdi><span>בזום</span></div>
+</header>
+<aside aria-label="צפייה בהזמנה">
+<div id="viewer">
+<video playsinline controls preload="metadata" aria-label="סרטון ההזמנה" id="film" poster="./assets/v6-story.jpg"></video>
+<button id="play" aria-label="ניגון הסרטון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.9Q7 3 8.7 4l12 7Q22 12 20.7 13l-12 7Q7 21 7 19Z"/></svg></button>
+</div>
+<div id="problem" role="alert" hidden>הנגן לא נטען. אפשר להוריד את הסרטון ולצפות בו במכשיר.</div>
+</aside>
+<section aria-label="בחירה והורדה">
+<div class="legend"><h2>בחירת סרטון</h2><bdi id="duration">1:33</bdi></div>
+<div class="cuts" role="group" aria-label="סרטון">
+<button data-v="a" aria-pressed="true">קרן ואלעד</button>
+<button data-v="b" aria-pressed="false">קרן, עומר ואלעד</button>
+<button data-v="short" aria-pressed="false">טיזר · 15 שניות</button>
+</div>
+<div id="who" aria-live="polite"></div>
+<h2>לאן הסרטון מיועד?</h2>
+<div class="formats" role="group" aria-label="פורמט">
+<button data-k="story" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 26 29"><rect x="5.5" y="1.5" width="15" height="26" rx="3"/><path d="M11.3 11v6l4.5-3Z" fill="currentColor"/><path d="M11 24.3h4"/></svg><strong>סטורי ורילס</strong><bdi>9:16</bdi></button>
+<button data-k="feed" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 26 29"><rect x="3.5" y="2.5" width="19" height="24" rx="2.5"/><path d="M4 20h18M7 23.3h6M11.4 8.5v5l3.8-2.5Z"/></svg><strong>פיד</strong><bdi>4:5</bdi></button>
+<button data-k="wa" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 26 29"><path d="M7 24 1.6 26l1.8-5.9A11 11 0 1 1 7 24Z"/><path d="M8 10q1.5 6 8 8l2-2.5-3-1.5-1.2 1.2-3.4-3.4L11.5 10 10 7.7Z"/></svg><strong>וואטסאפ</strong><span>קובץ מוקטן</span></button>
+</div>
+<div class="actions">
+<a id="download" download><svg aria-hidden="true"><use href="#down"/></svg><span>הורדת הסרטון</span><bdi id="size"></bdi></a>
+<button id="share" title="העתקת קישור לסרטון ולפורמט שנבחרו"><svg aria-hidden="true"><use href="#chain"/></svg><span>העתקת קישור</span></button>
+</div>
+<div id="format" aria-live="polite"></div>
+<div id="message" role="status" aria-live="polite"></div>
+<input hidden id="manual" readonly dir="ltr" aria-label="קישור להעתקה">
+<div class="extras">
+<details><summary><span>כל אפשרויות ההורדה</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<div id="table"></div></details>
+<details><summary>תמליל הסרטון<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<div id="lines"></div></details>
+<details><summary>נוסח מוצע לפוסט<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<div id="postChoice" role="group" aria-label="הרכב המרצים בפוסט"><button data-post="a">קרן ואלעד</button><button data-post="b">קרן, עומר ואלעד</button></div>
+<p id="post"></p><a id="postfile" download><svg aria-hidden="true"><use href="#down"/></svg>הורדת הפוסט</a>
+</details>
+</div>
+<footer>הרכב המרצים ופרטי ההרצאות טרם נקבעו סופית. קישור ההרשמה יצורף בהמשך.</footer>
+</section>
+</main>
+<noscript>כדי לבחור סרטון בעמוד יש לאפשר JavaScript בדפדפן.</noscript>
+</body>
+</html>
