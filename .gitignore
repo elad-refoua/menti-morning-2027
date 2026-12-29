@@ -1,0 +1,16 @@
+*
+!.gitignore
+!.nojekyll
+!index.html
+!app.js
+!catalog.js
+!style.css
+!assets/
+!assets/*.woff2
+!assets/*.png
+!assets/*.jpg
+!assets/OFL.txt
+!media/
+!media/*.mp4
+!posts/
+!posts/*.txt
