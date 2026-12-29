@@ -56,7 +56,7 @@ function select(v,k,update=true){
  if(switched){switchPost(v==='short'?credit:v);transcript()}
  if(update)history.replaceState(null,'',url(v,k));
  stage.classList.toggle('feed',k==='feed');
- video.poster='assets/v7-'+(k==='feed'?'feed':'story')+'.jpg';
+ video.poster='assets/v8-'+(k==='feed'?'feed':'story')+'.jpg';
  video.setAttribute('aria-label','סרטון ההזמנה · '+names[v]+' · '+screens[k]);
  $('play').hidden=wasPlaying||pos>0;
  video.onloadedmetadata=()=>{
