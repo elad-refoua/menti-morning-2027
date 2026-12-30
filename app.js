@@ -1,11 +1,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const video=$('film'),stage=$('viewer');
-const names={a:'קרן ואלעד',b:'קרן, עומר ואלעד',short:'טיזר קצר'};
-const desc={a:'ד״ר קרן ירמיה ואלעד רפואה',b:'ד״ר קרן ירמיה, פרופ׳ עומר לינקובסקי ואלעד רפואה',short:'הזמנה קצרה שמתאימה לשני הרכבי המרצים'};
+const names={b:'קרן, עומר ואלעד'};
+const desc={b:'ד״ר קרן ירמיה, פרופ׳ עומר לינקובסקי ואלעד רפואה'};
 const screens={story:'סטורי ורילס',feed:'פיד',wa:'וואטסאפ'};
 const specs={story:'1080 × 1920',feed:'1080 × 1350',wa:'720 × 1280'};
-let variant,format,credit='a',epoch=0;
+let variant,format,epoch=0;
 const human=n=>(n/1000000).toFixed(1)+' MB';
 const stamp=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec)%60).padStart(2,'0');
 const scrollToVideo=()=>{if(innerWidth<=900)stage.scrollIntoView({block:'center'})};
@@ -15,13 +15,11 @@ video.onplay=()=>{$('play').hidden=true};
 video.onended=()=>{$('play').hidden=false};
 video.onerror=()=>{$('problem').hidden=false};
 function switchPost(value){
- credit=value;
  $('post').textContent=cut.posts[value].body;
  $('postfile').href=cut.posts[value].path;
- for(const btn of document.querySelectorAll('[data-post]'))btn.setAttribute('aria-pressed',String(btn.dataset.post===value));
 }
 function transcript(){
- const list=cut.lines[variant==='short'?'short':'full'];
+ const list=cut.lines.full;
  $('lines').replaceChildren(...list.map(([t,copy])=>{
     const btn=document.createElement('button'), at=document.createElement('bdi'), line=document.createElement('span');
     at.textContent=stamp(t);line.textContent=copy;btn.append(at,line);
@@ -34,26 +32,24 @@ function url(v,k){
  u.search='';u.hash='';u.searchParams.set('film',v);u.searchParams.set('format',k);return u.href;
 }
 function select(v,k,update=true){
- if(!Object.hasOwn(names,v))v='a';
+ if(!Object.hasOwn(names,v))v='b';
  if(!Object.hasOwn(screens,k))k='story';
  if(variant===v&&format===k)return;
  const id=++epoch,wasPlaying=!video.paused&&!video.ended;
- const pos=(v==='short')===(variant==='short')&&!video.ended?video.currentTime||0:0;
+ const pos=!video.ended?video.currentTime||0:0;
  const switched=variant!==v;
  const file=cut.films[v][k];
  variant=v;format=k;
  $('problem').hidden=true;$('message').textContent='';$('manual').hidden=true;
- $('duration').textContent=v==='short'?'0:15':cut.time;
+ $('duration').textContent=cut.time;
  $('who').textContent=desc[v];
- for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',String(b.dataset.v===v));
  for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',String(b.dataset.k===k));
  $('download').href=file.src;
  $('download').download=file.src.split('/').pop();
  $('size').textContent=human(file.size);
  $('format').textContent=names[v]+'  ·  '+screens[k]+'  ·  ';
  const info=document.createElement('bdi');info.dir='ltr';info.textContent='MP4  ·  '+specs[k];$('format').append(info);
- $('postChoice').hidden=v!=='short';
- if(switched){switchPost(v==='short'?credit:v);transcript()}
+ if(switched){switchPost(v);transcript()}
  if(update)history.replaceState(null,'',url(v,k));
  stage.classList.toggle('feed',k==='feed');
  video.poster='assets/v8-'+(k==='feed'?'feed':'story')+'.jpg';
@@ -66,9 +62,7 @@ function select(v,k,update=true){
  };
  video.src=file.src;
 }
-for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>select(b.dataset.v,format);
 for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>select(variant,b.dataset.k);
-for(const b of document.querySelectorAll('[data-post]'))b.onclick=()=>switchPost(b.dataset.post);
 $('share').onclick=async()=>{
  const target=url(variant,format);
  try{
