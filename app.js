@@ -1,8 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const video=$('film'),stage=$('viewer');
-const names={b:'קרן, עומר ואלעד'};
-const desc={b:'ד״ר קרן ירמיה, פרופ׳ עומר לינקובסקי ואלעד רפואה'};
+const names={b:'הסרטון המלא',short:'הסרטון הקצר'};
+const desc={b:'ד״ר קרן ירמיה, פרופ׳ עומר לינקובסקי ואלעד רפואה',short:'הזמנה קצרה, בלי שמות המרצים'};
 const screens={story:'סטורי ורילס',feed:'פיד',wa:'וואטסאפ'};
 const specs={story:'1080 × 1920',feed:'1080 × 1350',wa:'720 × 1280'};
 let variant,format,epoch=0;
@@ -19,7 +19,7 @@ function switchPost(value){
  $('postfile').href=cut.posts[value].path;
 }
 function transcript(){
- const list=cut.lines.full;
+ const list=cut.lines[variant==='short'?'short':'full'];
  $('lines').replaceChildren(...list.map(([t,copy])=>{
     const btn=document.createElement('button'), at=document.createElement('bdi'), line=document.createElement('span');
     at.textContent=stamp(t);line.textContent=copy;btn.append(at,line);
@@ -36,20 +36,21 @@ function select(v,k,update=true){
  if(!Object.hasOwn(screens,k))k='story';
  if(variant===v&&format===k)return;
  const id=++epoch,wasPlaying=!video.paused&&!video.ended;
- const pos=!video.ended?video.currentTime||0:0;
  const switched=variant!==v;
+ const pos=!switched&&!video.ended?video.currentTime||0:0;
  const file=cut.films[v][k];
  variant=v;format=k;
  $('problem').hidden=true;$('message').textContent='';$('manual').hidden=true;
- $('duration').textContent=cut.time;
+ $('duration').textContent=cut.times[v];
  $('who').textContent=desc[v];
+ for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',String(b.dataset.v===v));
  for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',String(b.dataset.k===k));
  $('download').href=file.src;
  $('download').download=file.src.split('/').pop();
  $('size').textContent=human(file.size);
  $('format').textContent=names[v]+'  ·  '+screens[k]+'  ·  ';
  const info=document.createElement('bdi');info.dir='ltr';info.textContent='MP4  ·  '+specs[k];$('format').append(info);
- if(switched){switchPost(v);transcript()}
+ if(switched){switchPost('b');transcript()}
  if(update)history.replaceState(null,'',url(v,k));
  stage.classList.toggle('feed',k==='feed');
  video.poster='assets/v8-'+(k==='feed'?'feed':'story')+'.jpg';
@@ -62,6 +63,7 @@ function select(v,k,update=true){
  };
  video.src=file.src;
 }
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>select(b.dataset.v,format);
 for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>select(variant,b.dataset.k);
 $('share').onclick=async()=>{
  const target=url(variant,format);

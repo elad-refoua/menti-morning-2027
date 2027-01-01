@@ -98,3 +98,4 @@ td svg{width:16px;height:16px}
 @media(max-width:370px){#share span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#share{min-width:50px}.cuts button{font-size:12.8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #flyer{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:2px 0 18px}#flyer img{display:block;width:min(100%,300px);height:auto;border-radius:8px;border:1px solid var(--line)}#flyer .get{display:inline-flex;gap:6px;color:var(--teal);font-weight:700}#register{margin-top:16px;font-size:16px}#register a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* two films */.cuts{grid-template-columns:1fr 1fr}
